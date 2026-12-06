@@ -25,6 +25,16 @@ npx skills add daleseo/korean-skills@grammar-checker
 npx skills add daleseo/korean-skills@style-guide
 ```
 
+### Using alongside another humanizer skill
+
+The English [blader/humanizer](https://github.com/blader/humanizer) also uses the skill name `humanizer`, so installing both with `npx skills add` or `gh skill install` leaves only one of them. To keep both, install this repository's humanizer under a different name:
+
+```bash
+npx skills add daleseo/korean-skills --skill humanizer --rename humanizer-ko
+```
+
+The renamed skill is invoked as `/humanizer-ko`. `--rename` requires skills CLI 1.9.0 or later. Installing as a Claude Code plugin also avoids the clash, because plugin skills are namespaced as `/korean-skills:humanizer`.
+
 ## Claude Code Plugin
 
 You can also install the skills as a [Claude Code plugin](https://code.claude.com/docs/en/discover-plugins).
@@ -32,14 +42,16 @@ You can also install the skills as a [Claude Code plugin](https://code.claude.co
 First, add the marketplace:
 
 ```bash
-claude /plugin marketplace add daleseo/korean-skills
+claude plugin marketplace add daleseo/korean-skills
 ```
 
 Then, install the plugin:
 
 ```bash
-claude /plugin install korean-skills@korean-skills
+claude plugin install korean-skills@korean-skills
 ```
+
+Inside a Claude Code session, run the same steps as slash commands: `/plugin marketplace add daleseo/korean-skills` and `/plugin install korean-skills@korean-skills`.
 
 Once installed, the skills are available as namespaced slash commands:
 
@@ -81,7 +93,7 @@ Releases are tagged with semver and published automatically whenever `.claude-pl
 | `gh skill install daleseo/korean-skills <name>` | Latest tagged release |
 | `gh skill install daleseo/korean-skills <name> --pin v1.0.0` | Pinned to a specific release (skipped during updates) |
 | `npx skills add daleseo/korean-skills@<name>` | Latest content from `main` (no tag) |
-| Claude Code plugin (`claude /plugin install`) | Latest plugin version |
+| Claude Code plugin (`claude plugin install`) | Latest plugin version |
 
 If you need stability, pin via `gh skill install … --pin vX.Y.Z`. Pinned skills are skipped during `gh skill upgrade`, so you upgrade deliberately. For the freshest content, the other paths track `main` HEAD directly.
 
