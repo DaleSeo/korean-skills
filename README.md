@@ -25,6 +25,16 @@ npx skills add daleseo/korean-skills@grammar-checker
 npx skills add daleseo/korean-skills@style-guide
 ```
 
+### 다른 humanizer 스킬과 함께 쓰기
+
+영어용 [blader/humanizer](https://github.com/blader/humanizer)도 스킬 이름이 `humanizer`라서 `npx skills add`나 `gh skill install`로 둘 다 설치하면 하나만 남습니다. 함께 쓰려면 이 저장소의 humanizer를 다른 이름으로 설치하세요.
+
+```bash
+npx skills add daleseo/korean-skills --skill humanizer --rename humanizer-ko
+```
+
+이렇게 설치한 스킬은 `/humanizer-ko`로 호출합니다. `--rename`은 skills CLI 1.9.0부터 쓸 수 있습니다. Claude Code 플러그인으로 설치해도 `/korean-skills:humanizer`처럼 플러그인 이름이 앞에 붙어서 이름이 겹치지 않습니다.
+
 ## Claude Code 플러그인
 
 [Claude Code 플러그인](https://code.claude.com/docs/en/discover-plugins) 형태로도 설치할 수 있습니다.
@@ -32,14 +42,16 @@ npx skills add daleseo/korean-skills@style-guide
 먼저 마켓플레이스를 추가합니다.
 
 ```bash
-claude /plugin marketplace add daleseo/korean-skills
+claude plugin marketplace add daleseo/korean-skills
 ```
 
 그다음 플러그인을 설치합니다.
 
 ```bash
-claude /plugin install korean-skills@korean-skills
+claude plugin install korean-skills@korean-skills
 ```
+
+Claude Code 세션 안에서는 `/plugin marketplace add daleseo/korean-skills`, `/plugin install korean-skills@korean-skills` 슬래시 명령어로 같은 작업을 할 수 있습니다.
 
 설치하면 다음 슬래시 명령어로 각 스킬을 호출할 수 있습니다.
 
@@ -81,7 +93,7 @@ gh skill preview daleseo/korean-skills
 | `gh skill install daleseo/korean-skills <name>` | 가장 최근 태그 릴리스 |
 | `gh skill install daleseo/korean-skills <name> --pin v1.0.0` | 특정 릴리스 고정 (자동 업데이트 제외) |
 | `npx skills add daleseo/korean-skills@<name>` | `main` 최신 콘텐츠 (태그 없음) |
-| Claude Code 플러그인 (`claude /plugin install`) | 최신 플러그인 버전 |
+| Claude Code 플러그인 (`claude plugin install`) | 최신 플러그인 버전 |
 
 안정성이 필요하면 `gh skill install … --pin vX.Y.Z`로 고정하세요. 고정된 스킬은 `gh skill upgrade` 대상에서 제외되므로 의도적으로만 업그레이드됩니다. 최신 콘텐츠가 필요하면 다른 경로들이 `main` HEAD를 그대로 추적합니다.
 
